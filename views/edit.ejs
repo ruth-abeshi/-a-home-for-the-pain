@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Story | A Home for the Pain</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="/" class="site-logo">A Home for the Pain</a>
+
+        <nav class="site-nav">
+            <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <main class="create-page">
+
+        <div class="create-container">
+
+            <p class="create-eyebrow">YOUR WRITING SPACE</p>
+
+            <h1>Edit your story.</h1>
+
+            <p class="create-description">
+                Some stories deserve another look.
+            </p>
+
+            <form action="/posts/<%= post.id %>/edit" method="post" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="title">Article Title</label>
+                    <input
+                        type="text"
+                        id="title"
+                        name="title"
+                        value="<%= post.title %>"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Replace Featured Image</label>
+
+                    <% if (post.image) { %>
+                        <img id="currentImage" class="current-image" src="<%= post.image %>" alt="Current featured image">
+                    <% } %>
+                    
+                    <% if (post.image) { %>
+                        <label class="remove-image-option">
+                            <input type="checkbox" id="removeImage" name="removeImage" value="true">
+                            Remove current featured image
+                        </label>
+                    <% } %>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Article Content</label>
+
+                    <textarea
+                        name="content"
+                        id="content"
+                        rows="12"
+                        required
+                    ><%= post.content %></textarea>
+                </div>
+
+                <button type="submit" class="publish-button">
+                    Save Changes
+                </button>
+
+            </form>
+
+            <a href="/posts/<%= post.id %>" class="back-link">
+                ← Cancel and return to story
+            </a>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>A Home for the Pain</p>
+        <p>There is room for you here, too.</p>
+    </footer>
+    
+    <script>
+    const currentImage = document.getElementById("currentImage");
+    const removeImageCheckbox = document.getElementById("removeImage");
+
+    if (currentImage && removeImageCheckbox) {
+        removeImageCheckbox.addEventListener("change", () => {
+            currentImage.hidden = removeImageCheckbox.checked;
+        });
+    }
+    </script>
+
+</body>
+</html>

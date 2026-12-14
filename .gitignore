@@ -1,0 +1,7 @@
+
+node_modules/
+.env
+blog.db
+reset-owner-password.js
+create-owner.js
+uploads/

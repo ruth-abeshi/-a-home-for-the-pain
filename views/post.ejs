@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= post.title %> | A Home for the Pain</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="/" class="site-logo">A Home for the Pain</a>
+        <nav class="site-nav">
+            <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <main class="article-page">
+
+        <a href="/" class="back-link">← Back to all stories</a>
+
+        <article class="article-content">
+
+            <% if (post.image) { %>
+                <img
+                    class="article-image"
+                    src="<%= post.image %>"
+                    alt="<%= post.title %>"
+                >
+            <% } %>
+
+            <header class="article-header">
+                <h1><%= post.title %></h1>
+            </header>
+            
+            <div class="article-body">
+                <%= post.content.trimStart() %>
+            </div>
+
+        </article>
+
+        <% if (user && user.role === "owner") { %>
+            <div class="article-actions">
+                <a href="/posts/<%= post.id %>/edit">Edit Post</a>
+
+                <form action="/posts/<%= post.id %>/delete" method="post">
+                    <button type="submit">Delete Post</button>
+                </form>
+            </div>
+        <% } %>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>A Home for the Pain</p>
+        <p>There is room for you here, too.</p>
+    </footer>
+
+</body>
+</html>

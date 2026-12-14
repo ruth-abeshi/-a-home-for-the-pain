@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="/" class="site-logo">A Home for the Pain</a>
+
+        <nav class="site-nav">
+            <a href="/">Home</a>
+
+            <% if (user) { %>
+                <a href="/posts/new">Write a post</a>
+
+                <form action="/logout" method="POST">
+                    <button type="submit">Log out</button>
+                </form>
+            <% } else { %>
+                <a href="/login">Log in</a>
+            <% } %>
+        </nav>
+    </header>
+
+    <main>
+        <%function createExcerpt(content, wordLimit) {
+        const words = content.trim().split(/\s+/);
+
+        if (words.length <= wordLimit) {
+            return words.join(" ");
+        }
+
+        return words.slice(0, wordLimit).join(" ") + "...";
+    }%>
+
+        <section class="hero">
+            <p class="eyebrow">A SPACE FOR STORIES, GRIEF & GROWTH</p>
+
+            <h1><%= title %></h1>
+
+            <p class="tagline"><%= tagline %></p>
+
+            <p class="hero-description">
+                Some stories are difficult to tell.
+                Some feelings are difficult to explain.
+                Here, there is room for all of them.
+            </p>
+        </section>
+
+        <% if (posts.length > 0) { %>
+
+            <section class="featured-section">
+                <p class="section-label">THE LATEST STORY</p>
+
+                <article class="featured-story">
+
+                    <% if (posts[0].image) { %>
+                        <img
+                            class="featured-image"
+                            src="<%= posts[0].image %>"
+                            alt="<%= posts[0].title %>"
+                        >
+                    <% } %>
+
+                    <div class="featured-content">
+                        <p class="story-category">FEATURED STORY</p>
+
+                        <h2>
+                            <a href="/posts/<%= posts[0].id %>">
+                                <%= posts[0].title %>
+                            </a>
+                        </h2>
+
+                        <p class="story-excerpt">
+                            <%= createExcerpt(posts[0].content, 35) %>
+                        </p>
+
+                        <a
+                            class="read-link"
+                            href="/posts/<%= posts[0].id %>"
+                        >
+                            Read the story →
+                        </a>
+                    </div>
+
+                </article>
+            </section>
+
+            <% if (posts.length > 1) { %>
+
+                <section class="stories-section">
+                    <div class="section-heading">
+                        <p class="section-label">MORE TO EXPLORE</p>
+                        <h2>Stories that find a home here.</h2>
+                    </div>
+
+                    <div class="stories-grid">
+
+                        <% posts.slice(1).forEach((post) => { %>
+
+                            <article class="story-card">
+
+                                <% if (post.image) { %>
+                                    <img
+                                        class="story-image"
+                                        src="<%= post.image %>"
+                                        alt="<%= post.title %>"
+                                    >
+                                <% } %>
+
+                                <h3>
+                                    <a href="/posts/<%= post.id %>">
+                                        <%= post.title %>
+                                    </a>
+                                </h3>
+
+                                <p class="story-excerpt">
+                                    <%= createExcerpt(post.content, 22) %>
+                                </p>
+
+                                <a
+                                    class="read-link"
+                                    href="/posts/<%= post.id %>"
+                                >
+                                    Read story →
+                                </a>
+
+                            </article>
+
+                        <% }); %>
+
+                    </div>
+                </section>
+
+            <% } %>
+
+        <% } else { %>
+
+            <section class="empty-state">
+                <h2>There is room for a story here.</h2>
+                <p>Our first story is waiting to be written.</p>
+            </section>
+
+        <% } %>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>A Home for the Pain</p>
+        <p>There is room for you here, too.</p>
+    </footer>
+
+</body>
+</html>

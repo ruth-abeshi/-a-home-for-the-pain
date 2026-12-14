@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Write a Story | A Home for the Pain</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="/" class="site-logo">A Home for the Pain</a>
+
+        <nav class="site-nav">
+            <a href="/">Home</a>
+        </nav>
+    </header>
+
+    <main class="create-page">
+
+        <div class="create-container">
+
+            <p class="create-eyebrow">YOUR WRITING SPACE</p>
+
+            <h1>Write something.</h1>
+
+            <p class="create-description">
+                Every story deserves a place to be heard.
+            </p>
+
+            <form action="/posts" method="post" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label for="title">Article Title</label>
+                    <input type="text" id="title" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Featured Image</label>
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                    >
+                    <img id="imagePreview" class="image-preview" alt="Selected featured image preview" hidden>
+                </div>
+
+                <div class="form-group">
+                    <label for="content">Article Content</label>
+                    <textarea
+                        name="content"
+                        id="content"
+                        rows="12"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="publish-button">
+                    Publish Story
+                </button>
+
+            </form>
+
+            <a href="/" class="back-link">← Back to homepage</a>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>A Home for the Pain</p>
+        <p>There is room for you here, too.</p>
+    </footer>
+
+    <script>
+    const imageInput = document.getElementById("image");
+    const imagePreview = document.getElementById("imagePreview");
+
+    imageInput.addEventListener("change", () => {
+        const file = imageInput.files[0];
+
+        if (file) {
+            imagePreview.src = URL.createObjectURL(file);
+            imagePreview.hidden = false;
+        } else {
+            imagePreview.hidden = true;
+            imagePreview.removeAttribute("src");
+        }
+    });
+</script>
+
+</body>
+</html>
